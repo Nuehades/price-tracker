@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Basket Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Market Basket Analytics Dashboard</h1>
+        <div class="header-actions">
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+            <button id="btnImport" class="secondary-btn">Import Data</button>
+            <button id="btnExport" class="secondary-btn">Export JSON</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- KPI Summary Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <h3>Total Entries</h3>
+                <p id="kpi-total">0</p>
+            </div>
+            <div class="kpi-card">
+                <h3>Avg Price</h3>
+                <p id="kpi-avg">KES 0</p>
+            </div>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="dashboard-grid">
+            <!-- Form Card -->
+            <div class="card">
+                <h2>Log Item Price</h2>
+                <form id="price-form">
+                    <input type="text" id="itemName" placeholder="Item Name (e.g., Maize Flour 2kg)" required>
+                    <input type="number" step="0.01" id="price" placeholder="Price (KES)" required>
+                    <input type="text" id="market" placeholder="Market / Store Name" required>
+                    <input type="text" id="category" placeholder="Category (e.g., Grains, Dairy, Fuel)" required>
+                    <input type="date" id="date" required>
+                    <button type="submit" id="btnSubmit">Save Price</button>
+                </form>
+            </div>
+
+            <!-- Chart Card -->
+            <div class="card chart-card">
+                <h2>Price Trends</h2>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Filer and List Section -->
+        <section class="card">
+            <h2>Tracked Prices</h2>
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="Search by item or market...">
+                <select id="filterCategory">
+                    <option value="ALL">All Categories</option>
+                </select>
+            </div>
+            <div id="price-container" class="table-container">
+                <!-- Dynamic Content -->
+            </div>
+        </section>
+    </main>
+    
+    <!-- Modal for Edit -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h2>Edit Record</h2>
+            <form id="edit-form">
+                <input type="text" id="edit-itemName" required>
+                <input type="number" step="0.01" id="edit-price" required>
+                <input type="text" id="edit-market" required>
+                <input type="text" id="edit-category" required>
+                <input type="date" id="edit-date" required>
+                <div class="modal-actions">
+                    <button type="button" id="btnCancel" class="secondary-btn">Cancel</button>
+                    <button type="submit">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
